@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alphaplate — kautiontape</title>
+  <meta name="description" content="Alphaplate — a cooperative license-plate spotting game for Android, with a home-screen widget. Hunt plates A to Z, solo or with a team.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+    :root {
+      --yellow: #FFD000;
+      --yellow-dim: #FFD00018;
+      --yellow-mid: #FFD00040;
+      --green: #22c55e;
+      --green-dim: #22c55e18;
+      --green-mid: #22c55e40;
+      --bg: #0C0C0E;
+      --bg-card: #141417;
+      --bg-card-hover: #1A1A1F;
+      --border: #2A2A30;
+      --border-hover: #3A3A42;
+      --text: #E8E8EC;
+      --text-dim: #8888A0;
+      --text-mid: #AAAAB8;
+      --mono: 'JetBrains Mono', monospace;
+      --sans: 'DM Sans', sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 256px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 4rem;
+    }
+
+    .back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      text-decoration: none;
+      margin-bottom: 2rem;
+      transition: color 0.2s;
+    }
+    .back:hover { color: var(--yellow); }
+
+    header { margin-bottom: 2.5rem; }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .brand-stripe {
+      width: 4px;
+      height: 2.25rem;
+      background: repeating-linear-gradient(-45deg, var(--yellow), var(--yellow) 3px, var(--bg) 3px, var(--bg) 6px);
+      border-radius: 2px;
+    }
+
+    .brand h1 {
+      font-family: var(--mono);
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand h1 span { color: var(--yellow); }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: var(--text-dim);
+      line-height: 1.6;
+      max-width: 620px;
+      padding-left: 1.25rem;
+    }
+
+    /* about */
+    .about {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: cardIn 0.4s ease forwards;
+      animation-delay: 0.05s;
+    }
+
+    @keyframes cardIn { to { opacity: 1; transform: translateY(0); } }
+
+    .about h2 {
+      font-family: var(--mono);
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .about p {
+      font-size: 0.85rem;
+      color: var(--text-mid);
+      line-height: 1.7;
+      margin-bottom: 0.75rem;
+    }
+    .about p:last-child { margin-bottom: 0; }
+
+    /* feature grid */
+    .section-label {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      font-weight: 500;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.75rem;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .pillar {
+      padding: 1rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: cardIn 0.4s ease forwards;
+    }
+    .pillar:nth-child(1) { animation-delay: 0.1s; }
+    .pillar:nth-child(2) { animation-delay: 0.15s; }
+    .pillar:nth-child(3) { animation-delay: 0.2s; }
+    .pillar:nth-child(4) { animation-delay: 0.25s; }
+    .pillar:nth-child(5) { animation-delay: 0.3s; }
+    .pillar:nth-child(6) { animation-delay: 0.35s; }
+
+    .pillar-icon { font-size: 1.2rem; line-height: 1; margin-bottom: 0.5rem; }
+
+    .pillar-name {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .pillar-desc {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      line-height: 1.55;
+    }
+
+    /* availability / actions */
+    .get {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .get h2 {
+      font-family: var(--mono);
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .get p {
+      font-size: 0.82rem;
+      color: var(--text-mid);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      text-decoration: none;
+      padding: 0.55rem 0.9rem;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--bg);
+      transition: background 0.2s, border-color 0.2s, transform 0.2s, color 0.2s;
+    }
+    .btn:hover { border-color: var(--border-hover); transform: translateY(-1px); }
+
+    .btn-primary {
+      border-color: var(--yellow-mid);
+      background: var(--yellow-dim);
+      color: var(--yellow);
+    }
+    .btn-primary:hover { border-color: var(--yellow); }
+
+    .meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 1rem;
+    }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      border: 1px solid var(--yellow-mid);
+      background: var(--yellow-dim);
+      color: var(--text-dim);
+    }
+    .tag-beta {
+      border-color: var(--green-mid);
+      background: var(--green-dim);
+      color: var(--green);
+    }
+
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    footer p {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--text-dim);
+    }
+
+    @media (max-width: 580px) {
+      .page { padding: 2rem 1rem 3rem; }
+      .brand h1 { font-size: 1.25rem; }
+      .pillars { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <a href="https://kautiontape.com" class="back">&larr; back to kautiontape.com</a>
+
+    <header>
+      <div class="brand">
+        <div class="brand-stripe"></div>
+        <h1>&#128663; <span>Alphaplate</span></h1>
+      </div>
+      <p class="subtitle">
+        A cooperative license-plate spotting game for Android, with a home-screen widget. Hunt for plates whose serial <strong>starts with</strong> the current letter, work through the alphabet <strong>A &rarr; Z</strong>, and reach Z to win &mdash; solo or with a team.
+      </p>
+    </header>
+
+    <div class="about">
+      <h2>About</h2>
+      <p>
+        Alphaplate turns road trips into a quiet, ongoing hunt. You and a partner look for license plates (or org/business tags like <code>MSL</code>, <code>VFA</code>) whose serial starts with the letter you&rsquo;re currently chasing. Spot one, advance to the next letter. Reach <strong>Z</strong> and you win &mdash; the board resets to <strong>A</strong> and the run is saved to your stats.
+      </p>
+      <p>
+        The headline feature is a home-screen widget: it shows your current letter on a plate-styled card and lets you mark a spot without opening the app. Team mode syncs the board between players in real time, so a teammate&rsquo;s spot lands on your home screen on its own.
+      </p>
+    </div>
+
+    <div class="section-label">Features</div>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-icon">&#128241;</div>
+        <div class="pillar-name">Home-screen widget</div>
+        <div class="pillar-desc">Your current letter on a plate-styled card. Tap <strong>Spotted &check;</strong> to advance right from the home screen.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">&#128099;</div>
+        <div class="pillar-name">Offline-first</div>
+        <div class="pillar-desc">The current letter survives reboots and app updates. Solo play stays entirely on your device.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">&#128205;</div>
+        <div class="pillar-name">Where to spot it</div>
+        <div class="pillar-desc">For each letter, a bundled dataset shows which US states currently issue plates starting with it, ranked by likelihood.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">&#128101;</div>
+        <div class="pillar-name">Co-op teams</div>
+        <div class="pillar-desc">Share a join code and hunt together. The board syncs in real time; teammates&rsquo; spots appear on your widget.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">&#128202;</div>
+        <div class="pillar-name">Stats &amp; history</div>
+        <div class="pillar-desc">Live timers, a saved record of every A&rarr;Z run, your best and average times, and your toughest letters.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">&#8617;</div>
+        <div class="pillar-name">Undo</div>
+        <div class="pillar-desc">Mis-tapped the widget button? One tap puts the letter back.</div>
+      </div>
+    </div>
+
+    <div class="get">
+      <h2>Get Alphaplate</h2>
+      <p>
+        Alphaplate is an Android app, currently in closed testing on Google Play. A public listing is on the way &mdash; in the meantime, reach out if you&rsquo;d like a tester invite.
+      </p>
+      <div class="actions">
+        <a href="/privacy/" class="btn btn-primary">Privacy policy &rarr;</a>
+        <a href="mailto:contact@kautiontape.com" class="btn">contact@kautiontape.com</a>
+      </div>
+      <div class="meta-tags">
+        <span class="tag">Android 8.0+</span>
+        <span class="tag">Free &middot; no ads</span>
+        <span class="tag tag-beta">Closed testing</span>
+      </div>
+    </div>
+
+    <footer>
+      <p>kautiontape.com &middot; alphaplate.kautiontape.com</p>
+    </footer>
+  </div>
+</body>
+</html>

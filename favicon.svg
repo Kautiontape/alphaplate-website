@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#0C0C0E"/>
+  <rect x="7" y="17" width="50" height="30" rx="5" fill="none" stroke="#FFD000" stroke-width="3"/>
+  <circle cx="14" cy="32" r="1.6" fill="#FFD000"/>
+  <circle cx="50" cy="32" r="1.6" fill="#FFD000"/>
+  <text x="32" y="40" font-family="'JetBrains Mono', monospace" font-size="20" font-weight="700" fill="#FFD000" text-anchor="middle">A</text>
+</svg>
