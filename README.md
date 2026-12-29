@@ -7,9 +7,13 @@ in a separate repo; this is just the public web presence.
 - `index.html` — product landing page
 - `privacy/index.html` — privacy policy (the URL given to the Google Play listing)
 - `style.css` — both pages. The look follows `docs/ui.md` in the app repo; amber is only for the Spotted button
-- `plate.js` — the working plate at the top. Words and timings are copied from the app's `Celebration.kt` and `PlateParts.kt`
-- `img/` — cropped from real app screens with made-up players, plus the app icon and the link preview picture
+- `plate.js` — the working plate at the top, and the example widget. Words and timings are copied from the app's `Celebration.kt` and `PlateParts.kt`
+- `img/` — the app icon and the link preview picture. The page itself has no pictures: the four app screens are HTML,
+  with made-up players, so redraw them by hand when the app changes
 - `fonts/` — Barlow, the app's fonts, with their license
+
+Cloudflare and browsers keep `style.css` and `plate.js` for 4 hours. When either one changes, raise the `?v=` number
+on its links in both HTML pages, or visitors get the new page with the old styles.
 
 No build step. The host nginx serves this directory directly and terminates TLS, same
 as the other static subdomains (e.g. glitterdelve). Pushing to `main` triggers
