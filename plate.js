@@ -123,4 +123,11 @@
   });
 
   show();
+
+  // The example widget works too. It only changes its own letter.
+  const wletter = $('wletter'), wspot = $('wspot');
+  wspot.disabled = false;
+  wspot.addEventListener('click', () => {
+    wletter.textContent = abc[(abc.indexOf(wletter.textContent) + 1) % 26];
+  });
 })();

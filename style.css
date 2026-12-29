@@ -21,7 +21,6 @@ h1,h2,h3{font-weight:700;line-height:1.15;text-wrap:balance}
 h2{font-size:clamp(1.75rem,3.4vw,2.6rem)}
 h3{font-size:1.4rem}
 p{text-wrap:pretty}
-img{display:block;max-width:100%;height:auto}
 
 /* A plate: rounded metal, a green line inside the edge, a hard bottom edge. */
 .plate{
@@ -94,10 +93,47 @@ footer a{padding:8px 0}
 .story p:first-of-type{font-weight:700;font-size:clamp(1.45rem,3vw,2.3rem);line-height:1.25;max-width:none}
 .story p+p{margin-top:1.1em}
 
-.app{padding:clamp(72px,10vw,140px) var(--edge);display:grid;gap:72px clamp(40px,8vw,130px)}
-.app p{margin-top:.5rem;color:var(--pale);max-width:27em}
-.app img{margin-top:26px}
-.app .wall{border-radius:18px}
+.app{padding:clamp(72px,10vw,140px) var(--edge)}
+.app .lead{margin-top:.5rem;color:var(--pale);font-size:1.2rem}
+.app h3{font-size:clamp(1.4rem,2.4vw,1.8rem)}
+.screens{display:grid;gap:64px clamp(32px,4vw,72px);margin-top:48px}
+.screens article>p{margin-top:.5rem;color:var(--pale);max-width:27em}
+
+/* App screens, drawn. The names, towns and times in them are made up. */
+.phone{margin-top:26px;max-width:372px;padding:9px;background:var(--deep);border-radius:42px}
+.screen{display:flex;flex-direction:column;height:532px;border-radius:33px;overflow:hidden;background:var(--green)}
+.view{flex:1;min-height:0;overflow:hidden;padding:26px clamp(10px,4vw,18px) 0;color:var(--pale)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);padding:12px 0;background:var(--deep);color:var(--pale);font-weight:600;font-size:.85rem;line-height:1.3;text-align:center}
+.tabs svg{display:block;width:54px;height:28px;margin:0 auto 3px;padding:3px 0;border-radius:99px;fill:currentColor}
+.tabs .on{color:var(--white)}
+.tabs .on svg{background:var(--white);fill:var(--green)}
+.tin{display:grid;place-items:center;height:36px;background:var(--metal);color:var(--green);border-radius:6px;box-shadow:0 3px 0 rgba(0,0,0,.3);font:700 1.55rem/1 Plate,sans-serif}
+.rows{display:grid;gap:20px;list-style:none;line-height:1.3}
+.rows li{display:grid;grid-template-columns:62px 1fr;gap:16px;align-items:center}
+.rows strong{display:block;color:var(--white);font-weight:600}
+.notes{gap:22px}
+.notes div{color:var(--white);font-weight:600}
+.totals{display:flex;justify-content:space-between;align-items:end;margin-bottom:14px;line-height:1.3}
+.totals b{display:block;color:var(--white);font:700 2.7rem/1 Plate,sans-serif}
+.totals p+p{text-align:right}
+.totals p+p b{font-size:1.8rem}
+.view>p{font-size:1rem}
+.times{display:grid;grid-template-columns:repeat(6,1fr);gap:12px clamp(4px,1.4vw,6px);margin-top:10px;list-style:none;text-align:center;font-size:clamp(.66rem,3.1vw,.78rem);line-height:1;letter-spacing:-.01em;white-space:nowrap}
+.times .tin{height:33px;margin-bottom:6px;font-size:1.5rem;background:var(--dim)}
+.times .slow{color:#fff;font-weight:700}
+.times .slow .tin{background:var(--metal)}
+
+/* The widget uses the phone's own font, as it does in the app. */
+.home{justify-content:space-between;padding:58px clamp(12px,4.6vw,20px) 32px;background:linear-gradient(155deg,#DDE4EF 30%,#A9BEE0 31% 62%,#6F8FC4 63%)}
+.widget{display:flex;align-items:center;gap:12px;padding:16px;background:var(--green);border-radius:26px;font-family:Roboto,system-ui,sans-serif}
+.widget b{flex:none;display:grid;place-items:center;width:84px;height:84px;border-radius:18px;background:#E8F5E9;color:var(--green);font-size:3.25rem;line-height:1}
+.widget button{flex:1;height:56px;border:0;border-radius:15px;background:var(--amber);color:var(--amber-ink);font:700 1.2rem/1 Roboto,system-ui,sans-serif;white-space:nowrap;touch-action:manipulation}
+.widget button:enabled{cursor:pointer}
+.widget button:active:enabled{background:#E89A18}
+.widget svg{width:1em;height:1em;vertical-align:-.12em;fill:none;stroke:currentColor;stroke-width:3.2}
+.icons{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 0;justify-items:center}
+.icons i{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.55)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 .get{padding:0 var(--edge) clamp(72px,10vw,130px)}
 .get p{margin-top:.7rem;max-width:34em;color:var(--pale);font-size:1.2rem}
@@ -109,8 +145,15 @@ footer a{padding:8px 0}
   .ask{grid-template-columns:1.05fr 1fr}
   .counts{grid-template-columns:repeat(3,auto);justify-content:space-between}
   .house{grid-template-columns:repeat(2,auto);justify-content:start}
-  .app{grid-template-columns:1fr 1fr}
-  .app article:nth-child(even){margin-top:110px}
+  .screens{grid-template-columns:1fr 1fr}
+}
+@media (min-width:52rem) and (max-width:99.99rem){
+  .screens article:nth-child(even){margin-top:90px}
+}
+/* All four in a row, with the phones lined up under the text. */
+@media (min-width:100rem){
+  .screens{grid-template-columns:repeat(4,1fr)}
+  .screens article{display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:0}
 }
 @media (min-width:52rem) and (max-width:75rem){
   .counts li{flex-direction:column;align-items:flex-start}

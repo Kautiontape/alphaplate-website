@@ -14,7 +14,7 @@
   <link rel="icon" type="image/png" href="/img/icon-64.png">
   <link rel="apple-touch-icon" href="/img/icon-180.png">
   <link rel="preload" href="/fonts/barlow-condensed-bold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/style.css?v=2">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -68,26 +68,110 @@ P</span>2817</span> Little letters count. This is an F.</li>
     </section>
 
     <section class="app">
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-hunt" viewBox="0 0 24 24"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8zM6.5 16a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm11 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zM5 11l1.5-4.5h11L19 11z"/></symbol>
+        <symbol id="i-team" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3"/><circle cx="4.6" cy="10.5" r="2"/><circle cx="19.4" cy="10.5" r="2"/><path d="M6.5 18v-1.6c0-2 2.7-3.2 5.5-3.2s5.5 1.2 5.5 3.2V18zM.5 18v-1.3c0-1.6 1.9-2.7 4.5-2.6-.4.7-.5 1.5-.5 2.3V18zM23.5 18v-1.3c0-1.6-1.9-2.7-4.5-2.6.4.7.5 1.5.5 2.3V18z"/></symbol>
+        <symbol id="i-stats" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 3h8v8H3zm2 2v4h4V5zM13 3h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zM13 13h8v8h-8zm2 2v4h4v-4z"/></symbol>
+      </svg>
+      <h2>In the app</h2>
+      <p class="lead">These screens are examples, with made-up players.</p>
+      <div class="screens">
       <article>
-        <h2>Play as a team</h2>
+        <h3>Play as a team</h3>
         <p>Share a code and everyone’s finds land on the same board. You can play on your own too.</p>
-        <img src="/img/team.webp" width="560" height="806" alt="A team’s finds: Maya got J in Richmond, Sam got I in Ashland, Maya got H in Fredericksburg, and so on." loading="lazy" style="width:min(100%,336px)">
+        <div class="phone">
+          <div class="screen">
+            <div class="view">
+              <ul class="rows">
+                <li><b class="tin">J</b> <div><strong>Maya</strong> Richmond, VA</div></li>
+                <li><b class="tin">I</b> <div><strong>Sam</strong> Ashland, VA</div></li>
+                <li><b class="tin">H</b> <div><strong>Maya</strong> Fredericksburg, VA</div></li>
+                <li><b class="tin">G</b> <div><strong>Jo</strong> Rocky Mount, NC</div></li>
+                <li><b class="tin">F</b> <div><strong>Sam</strong> Ashland, VA</div></li>
+                <li><b class="tin">E</b> <div><strong>Maya</strong> Wilson, NC</div></li>
+                <li><b class="tin">D</b> <div><strong>Sam</strong> Richmond, VA</div></li>
+              </ul>
+            </div>
+            <div class="tabs" aria-hidden="true"><span><svg viewBox="0 0 24 24"><use href="#i-hunt"/></svg>Hunt</span><span class="on"><svg viewBox="0 0 24 24"><use href="#i-team"/></svg>Team</span><span><svg viewBox="0 0 24 24"><use href="#i-stats"/></svg>Stats</span></div>
+          </div>
+        </div>
       </article>
       <article>
-        <h2>Works from your home screen</h2>
+        <h3>Works from your home screen</h3>
         <p>The widget shows your letter. Tap Spotted and it moves to the next one.</p>
-        <img class="wall" src="/img/widget.webp" width="960" height="640" alt="The widget on a phone’s home screen, with the letter K and a Spotted button." loading="lazy">
+        <div class="phone">
+          <div class="screen home">
+            <div class="widget">
+              <b id="wletter" aria-live="polite">K</b>
+              <button id="wspot" type="button" disabled>Spotted <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 11l5 5L17 4"/></svg></button>
+            </div>
+            <div class="icons" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
       </article>
       <article>
-        <h2>See which states have one</h2>
+        <h3>See which states have one</h3>
         <p>For every letter, the app lists US states with plates that start with it.</p>
-        <img src="/img/states.webp" width="800" height="790" alt="States for K: North Carolina, Ohio, Vermont, Missouri, Iowa, Texas and Arizona, each with a short note." loading="lazy" style="width:min(100%,440px)">
+        <div class="phone">
+          <div class="screen">
+            <div class="view">
+              <ul class="rows notes">
+                <li><b class="tin"><span aria-hidden="true">NC</span><span class="sr">North Carolina</span></b> <div>Somewhere from A to L</div></li>
+                <li><b class="tin"><span aria-hidden="true">OH</span><span class="sr">Ohio</span></b> <div>New plates are around K</div></li>
+                <li><b class="tin"><span aria-hidden="true">VT</span><span class="sr">Vermont</span></b> <div>New plates are around K</div></li>
+                <li><b class="tin"><span aria-hidden="true">MO</span><span class="sr">Missouri</span></b> <div>The first letter is the renewal month</div></li>
+                <li><b class="tin"><span aria-hidden="true">IA</span><span class="sr">Iowa</span></b> <div>Anything from G to P</div></li>
+                <li><b class="tin"><span aria-hidden="true">TX</span><span class="sr">Texas</span></b> <div>Somewhere from B to Y</div></li>
+                <li><b class="tin"><span aria-hidden="true">AZ</span><span class="sr">Arizona</span></b> <div>Random, so anything goes</div></li>
+                <li><b class="tin"><span aria-hidden="true">AK</span><span class="sr">Alaska</span></b> <div>New plates are around K</div></li>
+              </ul>
+            </div>
+            <div class="tabs" aria-hidden="true"><span class="on"><svg viewBox="0 0 24 24"><use href="#i-hunt"/></svg>Hunt</span><span><svg viewBox="0 0 24 24"><use href="#i-team"/></svg>Team</span><span><svg viewBox="0 0 24 24"><use href="#i-stats"/></svg>Stats</span></div>
+          </div>
+        </div>
       </article>
       <article>
-        <h2>Q can take a while</h2>
+        <h3>Q can take a while</h3>
         <p>When you get to Z, the app shows how long each letter took.</p>
-        <img src="/img/stats.webp" width="884" height="1066" alt="Average time for each letter. Q is the slowest, at 8 days." loading="lazy" style="width:min(100%,440px)">
+        <div class="phone">
+          <div class="screen">
+            <div class="view">
+              <div class="totals"><p><b>28d 20h</b> best of 2 runs</p><p><b>34d 19h</b> average</p></div>
+              <p>Average for each letter, slowest lit</p>
+              <ol class="times">
+                <li><b class="tin">A</b> 12h</li>
+                <li><b class="tin">B</b> 11h</li>
+                <li><b class="tin">C</b> 5h 16m</li>
+                <li><b class="tin">D</b> 2h 22m</li>
+                <li><b class="tin">E</b> 4h 50m</li>
+                <li><b class="tin">F</b> 13h</li>
+                <li><b class="tin">G</b> 8h 46m</li>
+                <li><b class="tin">H</b> 6h 33m</li>
+                <li class="slow"><b class="tin">I</b> 3d</li>
+                <li><b class="tin">J</b> 6h 54m</li>
+                <li><b class="tin">K</b> 11h</li>
+                <li><b class="tin">L</b> 20h</li>
+                <li><b class="tin">M</b> 8h 41m</li>
+                <li><b class="tin">N</b> 7h 17m</li>
+                <li class="slow"><b class="tin">O</b> 4d</li>
+                <li><b class="tin">P</b> 12h</li>
+                <li class="slow"><b class="tin">Q</b> 8d</li>
+                <li><b class="tin">R</b> 9h 45m</li>
+                <li><b class="tin">S</b> 14h</li>
+                <li><b class="tin">T</b> 5h 24m</li>
+                <li class="slow"><b class="tin">U</b> 3d</li>
+                <li><b class="tin">V</b> 14h</li>
+                <li><b class="tin">W</b> 6h 56m</li>
+                <li class="slow"><b class="tin">X</b> 4d</li>
+                <li><b class="tin">Y</b> 11h</li>
+                <li><b class="tin">Z</b> 38h</li>
+              </ol>
+            </div>
+            <div class="tabs" aria-hidden="true"><span><svg viewBox="0 0 24 24"><use href="#i-hunt"/></svg>Hunt</span><span><svg viewBox="0 0 24 24"><use href="#i-team"/></svg>Team</span><span class="on"><svg viewBox="0 0 24 24"><use href="#i-stats"/></svg>Stats</span></div>
+          </div>
+        </div>
       </article>
+      </div>
     </section>
 
     <section class="get" id="get">
@@ -103,6 +187,6 @@ P</span>2817</span> Little letters count. This is an F.</li>
     <a href="mailto:contact@kautiontape.com">contact@kautiontape.com</a>
     <a href="https://kautiontape.com">kautiontape.com</a>
   </footer>
-  <script src="/plate.js" defer></script>
+  <script src="/plate.js?v=2" defer></script>
 </body>
 </html>
