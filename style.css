@@ -1,0 +1,130 @@
+/* The look comes from docs/ui.md in the app repo: the same greens, type and plates.
+   Amber is only ever the Spotted button. */
+@font-face{font-family:Plate;src:url(/fonts/barlow-condensed-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Barlow;src:url(/fonts/barlow-medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Barlow;src:url(/fonts/barlow-semibold.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Barlow;src:url(/fonts/barlow-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+
+:root{
+  --green:#1B5E20;--deep:#124417;--line:#4D8B52;
+  --white:#F6FAF4;--pale:#DCEBDD;--dim:#A9C9AB;
+  --amber:#F9A825;--amber-deep:#A66A00;--amber-ink:#231A00;
+  --metal:linear-gradient(#fff,#EDF4EB);
+  --edge:clamp(18px,5vw,72px);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--green);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{color:var(--white);font:500 1.125rem/1.55 Barlow,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--white);outline-offset:4px;border-radius:4px}
+h1,h2,h3{font-weight:700;line-height:1.15;text-wrap:balance}
+h2{font-size:clamp(1.75rem,3.4vw,2.6rem)}
+h3{font-size:1.4rem}
+p{text-wrap:pretty}
+img{display:block;max-width:100%;height:auto}
+
+/* A plate: rounded metal, a green line inside the edge, a hard bottom edge. */
+.plate{
+  --r:8px;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.14em;
+  background:var(--metal);color:var(--green);border-radius:var(--r);
+  box-shadow:0 3px 0 rgba(0,0,0,.3);font:700 1rem/1 Plate,sans-serif;white-space:nowrap;
+}
+.plate::before{content:"";position:absolute;inset:3px;border:2px solid var(--green);border-radius:calc(var(--r) - 3px)}
+
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:20px var(--edge)}
+.bar .plate{padding:.36em .6em .3em;font-size:1.45rem;letter-spacing:.03em;text-decoration:none}
+.bar a:not(.plate){font-weight:600;padding:12px 0}
+
+footer{display:flex;flex-wrap:wrap;gap:.5rem 2rem;padding:28px var(--edge) 40px;background:var(--deep);color:var(--pale)}
+footer a{padding:8px 0}
+
+/* ---- home ---- */
+.hero{padding-bottom:clamp(64px,9vw,120px)}
+.stage{--h:clamp(186px,min(31vw,44vh),430px);overflow:clip;overflow-clip-margin:0;padding:clamp(4px,1vw,14px) 0 24px var(--edge);perspective:1600px}
+.big{
+  position:relative;width:calc(100vw - var(--edge) + 60px);height:var(--h);
+  background:var(--metal);border-radius:calc(var(--h)*.097);box-shadow:0 calc(var(--h)*.027) 0 rgba(0,0,0,.3);
+  color:var(--green);font:700 calc(var(--h)*.925)/1 Plate,sans-serif;transform-origin:0 50%;user-select:none;
+}
+.big::before{content:"";position:absolute;inset:calc(var(--h)*.038);border:calc(var(--h)*.0215) solid var(--green);border-radius:calc(var(--h)*.07)}
+.big i{position:absolute;width:calc(var(--h)*.14);height:calc(var(--h)*.048);border-radius:99px;background:var(--deep);left:calc(var(--h)*.78)}
+.big i:nth-of-type(odd){top:calc(var(--h)*.092)}
+.big i:nth-of-type(even){bottom:calc(var(--h)*.092)}
+.big .far{left:auto;right:calc(var(--h)*.44 + 0px);opacity:0}
+.big b,.big s,.big .word{position:absolute;top:0;height:100%;display:flex;align-items:center;padding-bottom:calc(var(--h)*.07);font-weight:700;text-decoration:none;white-space:pre}
+.big b{left:calc(var(--h)*.16)}
+.big s{left:calc(var(--h)*.74);color:#EFF5ED;letter-spacing:.024em;text-shadow:-1px -1px 0 #fff,.006em .012em .012em rgba(27,94,32,.42)}
+.big .word{left:0;right:0;justify-content:center;gap:.03em;visibility:hidden}
+.big.cheering .word{visibility:visible}
+.big.cheering b{visibility:hidden}
+
+.ask{display:grid;gap:28px clamp(32px,6vw,96px);padding:8px var(--edge) 0;align-items:start}
+.ask h1{font-size:clamp(1.9rem,4.6vw,3.5rem)}
+.ask p{margin-top:.6rem;font-size:clamp(1.125rem,1.6vw,1.35rem);color:var(--pale);max-width:32em;min-height:3.1em}
+.strip{display:grid;grid-template-columns:repeat(13,1fr);gap:clamp(3px,.5vw,6px);list-style:none}
+.strip li{display:grid;place-items:center;height:clamp(24px,3.2vw,34px);border:1.5px solid var(--line);border-radius:4px;color:var(--dim);font:700 clamp(.95rem,1.7vw,1.3rem)/1 Plate,sans-serif}
+.strip .on{background:var(--white);border-color:var(--white);color:var(--green)}
+.strip .now{border:3px solid var(--white);color:var(--white)}
+.spot{
+  display:none;width:100%;min-height:64px;margin-top:18px;border:0;border-radius:9px;cursor:pointer;
+  background:var(--amber);color:var(--amber-ink);box-shadow:0 4px 0 var(--amber-deep);font:700 1.35rem/1 Barlow,sans-serif;touch-action:manipulation;
+}
+.js .spot{display:block}
+.spot:active{transform:translateY(4px);box-shadow:none}
+
+.rules{padding:0 var(--edge) clamp(72px,10vw,140px)}
+.counts{display:grid;gap:22px clamp(24px,4vw,56px);margin:28px 0 44px;list-style:none}
+.counts li{display:flex;align-items:center;gap:18px;font-weight:600;font-size:1.2rem;line-height:1.3}
+.counts .plate{--r:12px;flex:none;width:170px;height:70px;font-size:2.8rem}
+.counts .plate::before{inset:5px;border-width:3px}
+.counts .dim{background:var(--dim)}
+.counts .tag{font-size:1.02rem;line-height:1.05;text-align:center;white-space:pre}
+.house{display:grid;gap:12px clamp(24px,4vw,56px);list-style:none;font-size:1.2rem}
+.own{margin-top:28px;font-size:1.2rem}
+.own strong{display:block;font-size:1.4rem}
+
+/* The story is told on a plate. */
+.story{position:relative;margin:0 var(--edge);padding:clamp(76px,9vw,120px) clamp(28px,9vw,140px);background:var(--metal);color:var(--green);border-radius:clamp(20px,3vw,38px);box-shadow:0 8px 0 rgba(0,0,0,.3)}
+.story::before{content:"";position:absolute;inset:clamp(8px,1.1vw,14px);border:clamp(4px,.5vw,7px) solid var(--green);border-radius:clamp(13px,2.2vw,27px);pointer-events:none}
+.story i{position:absolute;width:clamp(34px,5vw,58px);height:clamp(11px,1.6vw,18px);border-radius:99px;background:var(--deep)}
+.story i:nth-of-type(1){top:clamp(26px,3vw,40px);left:18%}.story i:nth-of-type(2){top:clamp(26px,3vw,40px);right:18%}
+.story i:nth-of-type(3){bottom:clamp(26px,3vw,40px);left:18%}.story i:nth-of-type(4){bottom:clamp(26px,3vw,40px);right:18%}
+.story div{max-width:56rem;margin:auto}
+.story p{max-width:36em;font-size:clamp(1.15rem,1.9vw,1.5rem);line-height:1.5}
+.story p:first-of-type{font-weight:700;font-size:clamp(1.45rem,3vw,2.3rem);line-height:1.25;max-width:none}
+.story p+p{margin-top:1.1em}
+
+.app{padding:clamp(72px,10vw,140px) var(--edge);display:grid;gap:72px clamp(40px,8vw,130px)}
+.app p{margin-top:.5rem;color:var(--pale);max-width:27em}
+.app img{margin-top:26px}
+.app .wall{border-radius:18px}
+
+.get{padding:0 var(--edge) clamp(72px,10vw,130px)}
+.get p{margin-top:.7rem;max-width:34em;color:var(--pale);font-size:1.2rem}
+.get .plate{--r:14px;margin:26px 0 6px;padding:.62em .95em .56em;font-size:clamp(1.7rem,5.4vw,2.7rem);letter-spacing:.02em;text-decoration:none;box-shadow:0 5px 0 rgba(0,0,0,.3)}
+.get .plate::before{inset:5px;border-width:3px}
+.get .plate:active{transform:translateY(5px);box-shadow:none}
+
+@media (min-width:52rem){
+  .ask{grid-template-columns:1.05fr 1fr}
+  .counts{grid-template-columns:repeat(3,auto);justify-content:space-between}
+  .house{grid-template-columns:repeat(2,auto);justify-content:start}
+  .app{grid-template-columns:1fr 1fr}
+  .app article:nth-child(even){margin-top:110px}
+}
+@media (min-width:52rem) and (max-width:75rem){
+  .counts li{flex-direction:column;align-items:flex-start}
+}
+
+.bit{position:fixed;left:0;top:0;width:30px;height:15px;border-radius:3px;display:grid;place-items:center;font:700 11px/1 Plate,sans-serif;letter-spacing:.08em;pointer-events:none;z-index:9}
+
+/* ---- privacy ---- */
+.doc{max-width:46rem;padding:20px var(--edge) 80px}
+.doc h1{font-size:clamp(1.9rem,5vw,2.8rem)}
+.doc h2{font-size:1.5rem;margin:2.4rem 0 .8rem}
+.doc .updated{margin:.5rem 0 1.6rem;color:var(--pale)}
+.doc ul{padding-left:1.2rem}
+.doc li+li{margin-top:.8rem}
+.doc li::marker{color:var(--dim)}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
