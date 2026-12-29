@@ -139,6 +139,9 @@ footer a{padding:8px 0}
 .get p{margin-top:.7rem;max-width:34em;color:var(--pale);font-size:1.2rem}
 .get .plate{--r:14px;margin:26px 0 6px;padding:.62em .95em .56em;font-size:clamp(1.7rem,5.4vw,2.7rem);letter-spacing:.02em;text-decoration:none;box-shadow:0 5px 0 rgba(0,0,0,.3)}
 .get .plate::before{inset:5px;border-width:3px}
+.steps{display:flex;flex-wrap:wrap;gap:26px clamp(32px,4vw,72px);margin:28px 0 32px;list-style:none}
+.get .steps .plate{margin:0;font-size:clamp(1.35rem,5.6vw,2.3rem)}
+.steps p{max-width:24em}
 .get .plate:active{transform:translateY(5px);box-shadow:none}
 
 @media (min-width:52rem){

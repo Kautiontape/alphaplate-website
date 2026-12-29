@@ -15,6 +15,9 @@ in a separate repo; this is just the public web presence.
 Cloudflare and browsers keep `style.css` and `plate.js` for 4 hours. When either one changes, raise the `?v=` number
 on its links in both HTML pages, or visitors get the new page with the old styles.
 
+"Get the app" sends people to the `alphaplate-testers` Google Group, then to the closed test's opt-in page. The closed test in
+Play Console has to be set to that group, or step 2 turns them away. Once the app is public, replace both with the Play link.
+
 No build step. The host nginx serves this directory directly and terminates TLS, same
 as the other static subdomains (e.g. glitterdelve). Pushing to `main` triggers
 `.github/workflows/deploy.yml`, which `git pull`s into `/opt/services/alphaplate` on the
