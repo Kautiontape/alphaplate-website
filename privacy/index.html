@@ -29,7 +29,7 @@
       <li><strong>Push token.</strong> In team mode the app registers a Firebase Cloud Messaging token, a random ID for this install, so the home-screen widget can refresh when a teammate spots a plate while the app is closed. It is stored in Firebase, used only to send those refresh signals (which carry no game data), and is never visible to other players.</li>
       <li><strong>Display name.</strong> The nickname you type for team play, visible to your teammates.</li>
       <li><strong>Phone name and last use.</strong> In team mode the app stores your phone&rsquo;s name and model (like &ldquo;Pixel 9&rdquo;, or the name you gave the phone in its settings) and the day you last opened the app. Your teammates see both, so they can tell members apart and remove an old phone.</li>
-      <li><strong>Game data.</strong> Boards, spotted letters, timestamps, and run history for your teams, stored in Google Firebase (Cloud Firestore). Solo play is stored only on your device.</li>
+      <li><strong>Game data.</strong> Boards, spotted letters, timestamps, and run history for your teams, stored in Google Firebase (Cloud Firestore). Solo play is stored on your device, and in your own Google account if Android backup is on. We never receive it.</li>
     </ul>
 
     <h2>What the app does NOT do</h2>
